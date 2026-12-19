@@ -17,7 +17,7 @@ pkgbase=${_pkgbase}-msft-surface-pro-x
 pkgname=(${pkgbase}-whence ${pkgbase} ${pkgbase}-qcom)
 _tag=20230515
 pkgver=20230515.51290942
-pkgrel=1
+pkgrel=2
 pkgdesc="Firmware files for Linux"
 url="https://git.kernel.org/?p=linux/kernel/git/firmware/linux-firmware.git;a=summary"
 license=('GPL2' 'GPL3' 'custom')
@@ -50,6 +50,11 @@ prepare() {
 
   msg2 "Adding/patching firmware for Surface Pro X"
   cp -a "${srcdir}/aarch64-firmware/firmware/." .
+
+  # Compatibility link for older kernels / device trees that still load the
+  # firmware from the old location. Drop once those are no longer in use.
+  mkdir -p qcom/msft/surface
+  ln -sfn ../../sc8180x/microsoft/carina qcom/msft/surface/pro-x-sq2
 
   # update WHENCE
   echo "" >> WHENCE
