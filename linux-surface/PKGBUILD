@@ -96,6 +96,16 @@ _package() {
 
     msg2 "Installing dtbs..."
     make INSTALL_DTBS_PATH="${modulesdir}/dtb" dtbs_install
+
+    # Transitional: The Surface Pro X device tree has been split up into
+    # per-model device trees. Keep the old name around as a link to the SQ2
+    # (carina) device tree, which it corresponds to, so that existing
+    # bootloader configurations continue to work. Remove once these have
+    # been updated.
+    if [ ! -e "${modulesdir}/dtb/qcom/sc8180x-surface-pro-x.dtb" ]; then
+        ln -s sc8180x-microsoft-carina.dtb "${modulesdir}/dtb/qcom/sc8180x-surface-pro-x.dtb"
+    fi
+
     mkdir -p "${pkgdir}/boot/dtb" && cp -r "${modulesdir}/dtb" "${pkgdir}/boot/dtb/${pkgbase}"
 
     msg2 "Installing mkinitcpio preset..."
