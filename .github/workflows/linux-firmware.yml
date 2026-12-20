@@ -22,13 +22,18 @@ jobs:
         pacman --noconfirm -Syu
         pacman --noconfirm -S sudo binutils fakeroot base-devel git
 
+        # Create unprivileged build user (can't makepkg as root). Allow it to
+        # install missing dependencies via sudo. Note: We can't use 'nobody'
+        # for this as the account is expired and sudo refuses to run for it.
+        useradd -m build
+        echo "build ALL=(ALL) NOPASSWD: /usr/bin/pacman" >> /etc/sudoers
+
     - name: Build Package
       run: |
         cd linux-firmware
 
         # Fix permissions (can't makepkg as root)
-        echo "nobody ALL=(ALL) NOPASSWD: /usr/bin/pacman" >> /etc/sudoers
-        chown -R nobody .
+        chown -R build .
 
         # Package compression settings (Matches latest Arch)
         export PKGEXT='.pkg.tar.zst'
@@ -36,7 +41,7 @@ jobs:
         export MAKEFLAGS="-j2"
 
         # Build
-        runuser -u nobody -- makepkg -f --syncdeps --skippgpcheck --noconfirm
+        runuser -u build -- makepkg -f --syncdeps --skippgpcheck --noconfirm
 
     - name: Prepare release
       run: |
