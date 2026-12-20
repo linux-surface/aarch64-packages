@@ -4,7 +4,7 @@
 
 pkgbase="linux-surface"
 pkgver="7.3.1"
-pkgrel="1"
+pkgrel="2"
 
 _pkgdesc="Linux Surface"
 
@@ -67,8 +67,10 @@ build() {
 
 _package() {
     pkgdesc="${_pkgdesc} kernel and modules"
-    depends=("coreutils" "linux-firmware" "kmod" "mkinitcpio>=0.7")
-    optdepends=("wireless-regdb: to set the correct wireless channels of your country")
+    depends=("coreutils" "kmod" "mkinitcpio>=0.7")
+    optdepends=("linux-firmware-msft-surface-pro-x: firmware for the Surface Pro X"
+                "linux-firmware: firmware images needed for some devices"
+                "wireless-regdb: to set the correct wireless channels of your country")
     install="${pkgbase}.install"
 
     cd "${srcdir}/kernel"
