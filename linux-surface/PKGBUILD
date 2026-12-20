@@ -4,7 +4,7 @@
 
 pkgbase="linux-surface"
 pkgver="7.3.10"
-pkgrel="1"
+pkgrel="2"
 
 _pkgdesc="Linux Surface"
 
@@ -12,9 +12,9 @@ arch=("aarch64")
 options=("!strip")
 makedepends=('xmlto' 'docbook-xsl' 'kmod' 'inetutils' 'bc' 'git' 'dtc')
 
-_ref_ksource="a57c6b2359bb3a0539118ed0e1c06df84bed1b3c"
+_ref_ksource="2c95b351d2c5e73c26c3005dbf7d28e626515436"
 _ref_config_base="2b9d6582700fdec8ab92ed74a96c15e0c13a0435"
-_ref_config_surface="89844847629bc2d1a0ba694eca65ed8def01d7c8"
+_ref_config_surface="09f2118d2dcd5ea86f9aaa26558fdc10a3924d7a"
 
 source=(
     "kernel::git+https://github.com/linux-surface/kernel.git#commit=${_ref_ksource}"
@@ -23,9 +23,9 @@ source=(
     "overrides.config"
     "linux-surface.preset"
 )
-sha256sums=('eb92067469ff63c692cc02b6cf4185005caa0a6b60049b90b5f8de90581b2156'
+sha256sums=('c3fda0c07159299e5d3302ba4b9cb81c603908c2bedff760754d33788eabf214'
             'b76c91d0742197ccd73dfa355ebc534e6938f4fb6af03de33038182b941ac0ae'
-            '073da9fa996a585b4baa0c15e73608e77c714019bde3e6d19ff07ca8674862aa'
+            '1e3745d06f5dc056606d72127c8b80c2679cd67514b773b866ecd876b6278f67'
             'b35ff35b50b1b461e95c8ef46b34ab11ce922ae2ab9825e7ba923ef960986546'
             'ad6344badc91ad0630caacde83f7f9b97276f80d26a20619a87952be65492c65')
 
