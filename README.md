@@ -3,7 +3,8 @@
 
 ## `linux-firmware`
 
-Linux firmware package with additions and changes for the Surface Pro X.
+Firmware package for the Surface Pro X (`linux-firmware-msft-surface-pro-x`), to be installed alongside the regular Arch Linux ARM `linux-firmware` packages.
+Files replacing ones from `linux-firmware` are installed to `/usr/lib/firmware/updates`.
 See https://github.com/linux-surface/aarch64-firmware for more information.
 
 
